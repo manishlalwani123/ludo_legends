@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { makeGame, rollDice, moveToken, legalMoves, COLORS } from '../crazygames-upload/ludo.js';
+const game=()=>makeGame([{id:'a',name:'A',color:'red'},{id:'b',name:'B',color:'green'}]);
+test('four tokens begin in base',()=>{const g=game();assert.deepEqual(g.players[0].tokens,[-1,-1,-1,-1]);});
+test('a six makes a base token eligible',()=>{const g=game();assert.deepEqual(legalMoves(g,0,6).map(x=>x.token),[0,1,2,3]);});
+test('a non-six cannot leave base',()=>{const g=game();assert.deepEqual(legalMoves(g,0,4),[]);});
+test('rolling six and moving brings token onto start square',()=>{const g=game();rollDice(g,6);moveToken(g,0);assert.equal(g.players[0].tokens[0],0);assert.equal(g.turn,0);});
+test('a normal move advances the turn',()=>{const g=game();g.players[0].tokens[0]=4;rollDice(g,3);moveToken(g,0);assert.equal(g.players[0].tokens[0],7);assert.equal(g.turn,1);});
+test('overshooting home is not legal',()=>{const g=game();g.players[0].tokens[0]=56;assert.deepEqual(legalMoves(g,0,2),[]);assert.equal(legalMoves(g,0,1)[0].to,57);});
+test('a six grants another turn',()=>{const g=game();g.players[0].tokens[0]=1;rollDice(g,6);moveToken(g,0);assert.equal(g.turn,0);});
+test('finishing all four tokens declares a winner',()=>{const g=game();g.players[0].tokens=[56,57,57,57];rollDice(g,1);moveToken(g,0);assert.equal(g.winner,'a');});
+test('four color start positions are unique',()=>{assert.deepEqual(COLORS.map(c=>c.start),[0,13,26,39]);});
+test('landing on an unprotected opponent sends it back to base',()=>{const g=game();g.players[0].tokens[0]=6;g.players[1].tokens[0]=46;rollDice(g,1);moveToken(g,0);assert.equal(g.players[1].tokens[0],-1);});
+test('landing on a safe square does not capture',()=>{const g=game();g.players[0].tokens[0]=7;g.players[1].tokens[0]=47;rollDice(g,1);moveToken(g,0);assert.equal(g.players[1].tokens[0],47);});
+test('a roll with no move advances turn unless it is a six',()=>{const g=game();rollDice(g,3);assert.equal(g.turn,1);assert.equal(g.dice,null);});
+test('VS Computer uses the selected 2-player count',async()=>{const {createLocalPlayers}=await import('../crazygames-upload/ludo.js');const p=createLocalPlayers('You',2,true);assert.equal(p.length,2);assert.equal(p.filter(x=>x.isBot).length,1);});
+test('VS Computer uses the selected 3-player count',async()=>{const {createLocalPlayers}=await import('../crazygames-upload/ludo.js');const p=createLocalPlayers('You',3,true);assert.equal(p.length,3);assert.equal(p.filter(x=>x.isBot).length,2);});
+test('Pass and Play selected count has no computer opponents',async()=>{const {createLocalPlayers}=await import('../crazygames-upload/ludo.js');const p=createLocalPlayers('You',3,false);assert.equal(p.length,3);assert.equal(p.filter(x=>x.isBot).length,0);});
+
+test('a no-move roll keeps the visible dice result for feedback',()=>{const g=game();rollDice(g,4);assert.equal(g.lastRoll,4);assert.equal(g.dice,null);assert.match(g.message,/no move/i);});

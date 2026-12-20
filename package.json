@@ -1,0 +1,8 @@
+{
+  "name": "ludo-legends",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {"test": "node --test tests/*.test.js", "check": "node --check crazygames-upload/game.js && node --check crazygames-upload/ludo.js && node --check online-server/server.js"},
+  "engines": {"node": ">=20"}
+}

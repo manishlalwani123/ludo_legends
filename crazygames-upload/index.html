@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#10192e"><meta name="description" content="Ludo Legends — roll, race and rule the board with friends.">
+  <title>Ludo Legends</title><link rel="stylesheet" href="style.css">
+  <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar"><a class="brand" href="#" aria-label="Ludo Legends home"><span class="brand-mark">✦</span><span>LUDO<span class="brand-accent"> LEGENDS</span></span></a><div class="top-actions"><span class="online-pill"><i></i> PLAY TOGETHER</span><button class="icon-btn" id="soundBtn" aria-label="Toggle sound">♫</button></div></header>
+    <main id="app">
+      <section class="screen home-screen" id="homeScreen">
+        <div class="hero-copy"><div class="eyebrow">THE CLASSIC. REIMAGINED.</div><h1>Roll the dice.<br><em>Rule the board.</em></h1><p>Bring your crew together for a little friendly competition.</p><div class="hero-badges"><span>✦ 2–4 PLAYERS</span><span>✦ QUICK MATCHES</span><span>✦ FREE TO PLAY</span></div></div>
+        <div class="home-board-wrap"><div class="board-glow"></div><canvas id="homeBoard" width="560" height="560" aria-label="Ludo board preview"></canvas><div class="floating-chip chip-one">🎲 <b>ROLL!</b></div><div class="floating-chip chip-two">🏆 <b>WIN BIG</b></div></div>
+        <div class="mode-panel"><div class="mode-heading"><span>CHOOSE YOUR GAME</span><small>LET'S PLAY</small></div>
+          <button class="mode-card primary-mode" data-mode="online"><span class="mode-icon">🌐</span><span class="mode-text"><b>ONLINE MULTIPLAYER</b><small>Play with friends anywhere</small></span><span class="mode-arrow">→</span></button>
+          <button class="mode-card" data-mode="local"><span class="mode-icon">🫶</span><span class="mode-text"><b>PASS & PLAY</b><small>2–4 players on one device</small></span><span class="mode-arrow">→</span></button>
+          <button class="mode-card" data-mode="solo"><span class="mode-icon">🤖</span><span class="mode-text"><b>VS COMPUTER</b><small>Practice and sharpen your game</small></span><span class="mode-arrow">→</span></button>
+          <div class="home-foot"><span>NO DOWNLOAD NEEDED</span><span>MADE FOR EVERY SCREEN</span></div>
+        </div>
+      </section>
+      <section class="screen setup-screen hidden" id="setupScreen">
+        <button class="back-btn" id="backHome">← BACK</button><div class="setup-card"><div class="eyebrow" id="setupEyebrow">SET UP YOUR GAME</div><h2 id="setupTitle">Ready, player?</h2><p id="setupDesc">Choose your players and get the dice rolling.</p>
+          <label class="field-label" for="playerName">YOUR NAME</label><input id="playerName" class="text-input" maxlength="16" value="Player 1" autocomplete="nickname">
+          <div id="localOptions"><label class="field-label">NUMBER OF PLAYERS</label><div class="choice-row" id="playerCount"><button class="choice active" data-count="2">2 PLAYERS</button><button class="choice" data-count="3">3 PLAYERS</button><button class="choice" data-count="4">4 PLAYERS</button></div></div>
+          <div id="onlineOptions" class="hidden"><div class="choice-row online-tabs"><button class="choice active" data-online="create">CREATE ROOM</button><button class="choice" data-online="join">JOIN ROOM</button></div><div id="joinField" class="hidden"><label class="field-label" for="roomCode">ROOM CODE</label><input id="roomCode" class="text-input code-input" maxlength="6" placeholder="ENTER CODE" autocomplete="off"></div><p class="helper-text">Share your 6-character room code with friends. Online play requires the game server to be deployed.</p></div>
+          <button class="cta-btn" id="startGame">LET'S PLAY <span>→</span></button><div class="setup-note">✦ FAIR PLAY. BIG FUN. ✦</div>
+        </div>
+      </section>
+      <section class="screen game-screen hidden" id="gameScreen">
+        <div class="game-topline"><button class="back-btn" id="leaveGame">← MENU</button><div class="room-label" id="roomLabel">PASS & PLAY <span>•</span> CLASSIC LUDO</div><button class="icon-btn" id="gameSound" aria-label="Toggle sound">♫</button></div>
+        <div class="game-layout"><aside class="player-rail" id="playerRail"></aside><div class="board-stage"><div class="board-frame"><canvas id="gameBoard" width="800" height="800" aria-label="Interactive Ludo game board"></canvas><div class="board-watermark">LUDO LEGENDS</div></div><div class="board-hint" id="boardHint">Roll a 6 to bring a token out of base.</div></div><aside class="turn-panel"><div class="turn-label">CURRENT TURN</div><div class="turn-player" id="turnPlayer">PLAYER 1</div><div class="dice-wrap"><button class="dice-button" id="rollDice" aria-label="Roll dice"><span id="diceFace">?</span><small>ROLL DICE</small></button><div class="dice-sub" id="diceSub">Tap to roll</div></div><div class="move-status" id="moveStatus">Waiting for roll</div><div class="online-room hidden" id="onlineRoom"><span>ROOM CODE</span><b id="roomCodeDisplay">------</b><button id="copyRoom">COPY CODE</button></div><button class="subtle-btn" id="newGame">NEW GAME</button></aside></div>
+      </section>
+    </main>
+    <footer class="footer"><span>© 2026 LUDO LEGENDS</span><span>ROLL WITH YOUR PEOPLE ✦</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="game.js"></script>
+</body></html>
